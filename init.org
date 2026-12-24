@@ -182,6 +182,16 @@
                         :warning)))))
 #+end_src
 ** auth-source
+GitHub の PAT(Classic、期限90日)を使う
+
+- forge: https://github.com/settings/tokens/new?description=forge&scopes=repo,user,read:org
+- pr-review: https://github.com/settings/tokens/new?description=pr-review&scopes=repo,user,read:org
+
+期限が来たら、次の順で入れ替える
+
+1. 上の URL から発行して値を入れ替え、Emacs を起動し直す
+2. 新しい方が使われたのを https://github.com/settings/tokens で確かめてから、古い方を消す
+
 #+begin_src emacs-lisp
 (e:deferred-config! auth-source
   :config
